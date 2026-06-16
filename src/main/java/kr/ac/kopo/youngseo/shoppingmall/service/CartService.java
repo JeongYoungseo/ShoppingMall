@@ -1,4 +1,7 @@
-package dto;
+package kr.ac.kopo.youngseo.shoppingmall.service;
 
-public class ProductService {
+import org.springframework.stereotype.Service;
+
+@Service
+public class CartService {
 }

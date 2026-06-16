@@ -10,7 +10,7 @@
             let form = document.querySelector('.signup-box');
 
             form.addEventListener('submit', (e) => {
-                e.preventDefault(); 
+
                 let inputs = form.querySelectorAll('input[type="text"], input[type="password"]');
                 let isEmpty = false;
 
@@ -22,6 +22,7 @@
                 }
 
                 if (isEmpty) {
+                    e.preventDefault();
                     alert('모든 항목을 입력해주세요.');
                 } else {
                     alert('회원가입이 완료되었습니다!'); 
@@ -200,14 +201,14 @@
 <body>
      <header>
         <div class="logo">
-            <a href="main.html" style="text-decoration: none; color: inherit;">
+            <a href="/main" style="text-decoration: none; color: inherit;">
                 <h1>Shop</h1>
             </a>                       
         </div>
         <div class="right-menu">
-        <a href="login.html"><img src="imgs/icons8-login-48.png" alt="로그인" width="20"></a>&nbsp;
-        <a href="cart.html"><img src="imgs/icons8-cart-24.png" alt="장바구니" width="20"></a>&nbsp;
-        <a href="mypage.html"><img src="imgs/icons8-user-24.png" alt="마이페이지" width="20"></a>&nbsp;      
+        <a href="/member/login"><img src="/imgs/icons8-login-48.png" alt="로그인" width="20"></a>&nbsp;
+        <a href="/cart"><img src="/imgs/icons8-cart-24.png" alt="장바구니" width="20"></a>&nbsp;
+        <a href="/member/mypage"><img src="/imgs/icons8-user-24.png" alt="마이페이지" width="20"></a>&nbsp;
     </div>
     </header>
     <nav>
@@ -249,23 +250,23 @@
     <main>
         <h2 style="text-align: center; margin: 20px auto;">JOIN</h2>
         <div class="singup">
-            <form class="signup-box">
+            <form class="signup-box" action="/member/join" method="post">
                 <label>이름:</label>
-                <input type="text"><br><br>
+                <input type="text" name="username"><br><br>
                 <label>아이디:</label>
-                <input type="text"><br><br>
+                <input type="text" name="id"><br><br>
                 <label>비밀번호:</label>
-                <input type="password"><br><br>
+                <input type="password" name="password"><br><br>
                 <label>비밀번호 확인:</label>
                 <input type="password"><br><br>
                 <label>주소:</label>
-                <input type="text"><br><br>
+                <input type="text" name="address"><br><br>
                 <label>연락처:</label>
-                <input type="text"><br><br>
+                <input type="text" name="phoneNum"><br><br>
                 <label>이메일:</label>
-                <input type="text"><br><br>
+                <input type="text" name="email"><br><br>
                 <input type="submit" value="회원가입">
-                <p>이미 회원이신가요? <a href="login.html">로그인</a></p>
+                <p>이미 회원이신가요? <a href="/member/login">로그인</a></p>
             </form>
         </div>
     </main>
