@@ -1,293 +1,272 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="user-scalable=no initial-scale=1,maximum-scale=1">
-    <title>MainPage</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SHOP — Fashion Store</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script>
-    window.onload = function () {
-    let navItems = document.querySelectorAll("nav ul li");
-
-    for (let i = 0; i < navItems.length; i++) {
-        let item = navItems[i];
-
-        item.addEventListener("mouseover", function () {
-        let submenu = item.querySelector("ul");
-        if (submenu) submenu.style.display = "flex";
-        });
-
-        item.addEventListener("mouseout", function () {
-        let submenu = item.querySelector("ul");
-        if (submenu) submenu.style.display = "none";
-        });
-    }
-    };
-
     $(document).ready(function(){
-        $("nav ul li").hover(
-            function(){
-                $(this).children("ul").stop().slideDown(150);
-            },
-            function(){
-                $(this).children("ul").stop().slideUp(150);
-            }
+        $("nav .nav-list > li").hover(
+            function(){ $(this).children(".dropdown").stop(true,true).slideDown(150); },
+            function(){ $(this).children(".dropdown").stop(true,true).slideUp(150); }
         );
     });
     </script>
     <style>
-        @media screen and (max-width: 767px) {
-            body {
-                font-size: 14px;
-            }
-            .logo {
-                width: 120px;
-                height: 80px;
-            }
-            .top-banner img {
-                width: 100%;
-                height: auto;
-            }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Noto Sans KR', sans-serif; background:#fff; color:#111; line-height:1.6; }
+        a { text-decoration:none; color:inherit; }
+        ul { list-style:none; }
+        .container { max-width:1200px; margin:0 auto; padding:0 20px; }
+
+        /* ── HEADER ── */
+        header { background:#fff; border-bottom:1px solid #e8e8e8; position:sticky; top:0; z-index:1000; }
+        .header-inner {
+            max-width:1200px; margin:0 auto; padding:0 20px;
+            display:flex; align-items:center; justify-content:space-between;
+            height:60px;
         }
-        @media screen and (min-width: 768px) and (max-width: 959px) {
-            body {
-                font-size: 16px;
-            }
-            .logo {
-                width: 160px;
-                height: 100px;
-            }
-            .top-banner img {
-                width: 400px;
-                height: 450px;
-            }
-        @media screen and (min-width: 960px) {
-             body {
-                font-size: 18px;
-            }
-            .logo {
-                width: 200px;
-                height: 120px;
-                }
-            .top-banner img {
-                width: 500px;
-                height: 550px;
-                }
-                
-            }
-        }
-        *{ margin: 0; 
-            padding: 0; 
-            box-sizing: border-box;
-        }
-        body{ 
-            font-family: Arial,sans-serif;
-        }
-        a{ 
-            text-decoration: none; 
-            color: black;
-        }
-        ul{ 
-            list-style: none;
+        .logo a { font-size:20px; font-weight:700; letter-spacing:2px; color:#111; }
+        .header-utils { display:flex; align-items:center; gap:20px; }
+        .header-utils a { font-size:13px; font-weight:500; color:#333; }
+        .header-utils a:hover { color:#111; text-decoration:underline; }
+        .welcome-badge {
+            font-size:12px; color:#555;
+            background:#f5f5f5; padding:4px 10px;
+            border-radius:20px;
         }
 
-        header{    
-            background-color: white;
-            padding: 40px 20px 20px 20px;
-            text-align: center;
+        /* ── NAV ── */
+        nav { background:#fff; border-bottom:1px solid #e8e8e8; }
+        .nav-list {
+            max-width:1200px; margin:0 auto; padding:0 20px;
+            display:flex; gap:0;
         }
-        .logo{
-        width: 160px; 
-        height: 100px;
-        background-color:antiquewhite; 
-        margin: 0 auto; 
-        border-radius: 50%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+        .nav-list > li { position:relative; }
+        .nav-list > li > a {
+            display:block; padding:0 24px; height:50px;
+            line-height:50px; font-size:14px; font-weight:500;
+            color:#222; letter-spacing:0.5px;
+            transition:background .15s, color .15s;
         }
-
-        .right-menu{
-            display: flex;
-            justify-self: flex-end;
-            align-items: center;
-            gap: 10px;
-            margin-top: 20px;
-            padding-right: 20px;
+        .nav-list > li > a:hover,
+        .nav-list > li:hover > a { background:#111; color:#fff; }
+        .dropdown {
+            display:none; position:absolute; top:100%; left:0;
+            background:#fff; border:1px solid #e0e0e0;
+            min-width:160px; z-index:999; box-shadow:0 4px 12px rgba(0,0,0,0.1);
         }
-        .right-menu img{
-            vertical-align: middle;
+        .dropdown li a {
+            display:block; padding:10px 20px;
+            font-size:13px; color:#333;
+            transition:background .15s;
         }
-        nav{
-            background-color: bisque;
+        .dropdown li a:hover { background:#f5f5f5; }
+
+        /* ── HERO BANNER ── */
+        .hero-banner {
+            background:#fff; overflow:hidden;
+            margin:0 auto 40px; max-width:1200px; padding:0 20px;
         }
-        nav ul{
-            display: flex;
-            justify-content: center;
-            position: relative;
+        .banner-main {
+            display:block;
+            height:320px;
+            border-radius:12px;
+            border:1px solid #e8e8e8;
+            overflow:hidden;
+            background:#fff;
         }
-        nav ul li{
-            position: relative;
+        .banner-main img {
+            width:100%; height:100%;
+            object-fit:contain;
+            background:#fff;
+            display:block; transition:transform .4s ease;
         }
-        nav ul li a{
-            padding: 14px 20px;
-            display: block;
+        .banner-main:hover img { transform:scale(1.02); }
+
+        /* ── SECTION ── */
+        .section { padding:40px 0; }
+        .section-header {
+            max-width:1200px; margin:0 auto 24px; padding:0 20px;
+            display:flex; align-items:baseline; gap:12px;
         }
-        nav ul li:hover{
-            background-color: #b8b8b8;
+        .section-header h2 { font-size:22px; font-weight:700; letter-spacing:1px; }
+        .section-header span { font-size:13px; color:#888; }
+
+        /* ── PRODUCT GRID ── */
+        .product-grid {
+            max-width:1200px; margin:0 auto; padding:0 20px;
+            display:grid; grid-template-columns:repeat(3, 1fr); gap:24px;
         }
-           nav ul li ul {
-      display: none;
-      position: absolute;
-      top: 100%;
-      left: 0;
-      background: #444;
-      z-index: 999;
-      min-width: 160px;
-      flex-direction: column;
-     
-    }
+        @media(max-width:768px) { .product-grid { grid-template-columns:repeat(2,1fr); gap:16px; } }
+        @media(max-width:480px) { .product-grid { grid-template-columns:1fr; } }
 
-    /* nav ul li:hover ul {
-      display: flex;
-    } */
+        .card {
+            background:#fff; border-radius:12px; border:1px solid #e8e8e8;
+            overflow:hidden; box-shadow:0 2px 6px rgba(0,0,0,0.04);
+            transition:transform .25s, box-shadow .25s;
+            cursor:pointer;
+        }
+        .card:hover { transform:translateY(-5px); box-shadow:0 6px 18px rgba(0,0,0,0.08); }
+        .card img, .product-image {
+            width:100%; height:300px;
+            object-fit:contain; background:#fff;
+            display:block; margin:0 auto;
+        }
+        .card-body { padding:14px 16px 18px; }
+        .card-body .name { font-size:15px; font-weight:600; color:#111; margin-bottom:6px; }
+        .card-body .price { font-size:15px; font-weight:700; color:#111; }
 
-    .section-title {
-      margin: 30px 0 10px;
-      text-align: center;
-      font-size: 24px;
-      font-weight: bold;
-    }
-
-    .product-grid {
-      display: flex;
-      justify-content: center;
-      gap: 20px;
-      flex-wrap: wrap;
-      padding: 20px;
-    }
-
-    .product {
-      width: 200px;
-
-      text-align: center;
-    }
-
-    .product img {
-      width: 100%;
-      height: 250px;
-      border: 1px solid #ddd;
-    }
-
-    footer {
-      margin-top: 50px;
-      background: #f1f1f1;
-      text-align: center;
-      padding: 20px;
-    } 
-    .top-banner {
-      display: flex;
-      justify-content: center;
-      gap: 10px;
-      flex-wrap: wrap;
-      padding: 20px;
-    }
-    .top-banner img{
-        width: 400px;
-        height: 450px;
-        object-fit: cover;
-    }
-
+        /* ── FOOTER ── */
+        footer {
+            margin-top:80px; background:#111; color:#aaa;
+            padding:40px 20px; text-align:center; font-size:13px; line-height:2;
+        }
+        footer strong { color:#fff; }
     </style>
 </head>
 <body>
-    <header>
-        <div class="logo">
-            <h1>Shop</h1>
-        </div>
-        <div class="right-menu">
-        <a href="/member/login"><img src="/imgs/icons8-login-48.png" alt="로그인" width="20"></a>&nbsp;
-        <a href="/cart"><img src="/imgs/icons8-cart-24.png" alt="장바구니" width="20"></a>&nbsp;
-        <a href="/member/mypage"><img src="/imgs/icons8-user-24.png" alt="마이페이지" width="20"></a>&nbsp;
-    </div>
-    </header>
-    <nav>
-        <ul>
-            <li><a href="/product/list">Outer</a>
-                <ul>
-                    <li><a href="#">패딩/코트</a></li>
-                    <li><a href="#">가디건/자켓</a></li>
-                </ul>
-            </li>
-             <li><a href="#">Top</a>
-                <ul>
-                    <li><a href="#">티셔츠</a></li>
-                    <li><a href="#">셔츠/블라우스</a></li>
-                    <li><a href="#">니트/맨투맨/후드티</a></li>
-                </ul>
-            </li>
-             <li><a href="#">Bottom</a>
-                <ul>
-                    <li><a href="#">롱팬츠</a></li>
-                    <li><a href="#">숏팬츠</a></li>
-                </ul>
-            </li>
-             <li><a href="#">Skirt/Dress</a>
-                <ul>
-                    <li><a href="#">스커트</a></li>
-                    <li><a href="#">원피스</a></li>
-                </ul>
-            </li>
-             <li><a href="#">Accessories</a>
-            </li>
-            <li><a href="#">Comunity</a>
-                <ul>
-                    <li><a href="#">Q&A</a></li>
-                    <li><a href="#">공지사항</a></li>
-                </ul>
-        </ul>
-    </nav>
-    <div class="top-banner">
-        <img src="/imgs/outer1.png" alt="배너1">
-        <a href="/product/detail"><img src="/imgs/bottom.png" alt="배너2"></a>
-        <img src="/imgs/top1.png" alt="배너3">
-    </div>
-    <div class="section-title">NEW</div>
-    <div class="product-grid">
-        <div class="product">
-            <img src="/imgs/outer1.png" alt="Product 1" >
-            <p>가디건</p>           
-        </div>
-          <div class="product">
-            <img src="/imgs/outer2.png" alt="Product 2" >
-            <p>트위드</p>           
-        </div>
-          <div class="product">
-            <img src="/imgs/skirt.png" alt="Product 3">
-            <p>미니스커트</p>           
-        </div>
-    </div>
-    <div class="section-title">BEST</div>
-        <div class="product-grid">
-            <div class="product">
-                <img src="/imgs/top1.png" alt="Product 4" >
-                <p>셔츠</p>           
-            </div>
-            <div class="product">
-                <img src="/imgs/top2.png" alt="Product 5">
-                <p>셔츠</p>           
-            </div>
-            <div class="product">
-                <a href="/product/detail"><img src="/imgs/bottom.png" alt="Product 6">
-                <p>데님</p>
-                </a>           
-            </div>
-        </div>
 
-<footer style="background:whitesmoke; padding: 20px; margin-top:450px; text-align:center;">
-  <p><strong>Fashion Shop</strong> | 대표: 홍길동 | 사업자등록번호: 123-45-67890</p>
-  <p>서울특별시 강남구 역삼동 123-4 | 고객센터: 02-1234-5678</p>
-  <p>&copy; 2025 Fashion Shop. All rights reserved.</p>
-</footer>    
+<!-- ── HEADER ── -->
+<header>
+    <div class="header-inner">
+        <div class="logo">
+            <a th:href="@{/main}">SHOP</a>
+        </div>
+        <div class="header-utils">
+            <!-- 로그인 상태 분기 -->
+            <span th:if="${loginMember != null}" class="welcome-badge">
+                <span th:text="${loginMember.username}"></span>님 환영합니다 👋
+            </span>
+            <a th:if="${loginMember == null}" th:href="@{/member/login}">로그인</a>
+            <a th:if="${loginMember != null}" th:href="@{/member/logout}">로그아웃</a>
+            <a th:href="@{/cart}">장바구니</a>
+            <a th:href="@{/member/mypage}">마이페이지</a>
+        </div>
+    </div>
+</header>
+
+<!-- ── NAV ── -->
+<nav>
+    <ul class="nav-list">
+        <li>
+            <a th:href="@{/product/list(category='OUTER')}">OUTER</a>
+            <ul class="dropdown">
+                <li><a th:href="@{/product/list(category='OUTER',sub='CARDIGAN_JACKET')}">가디건 / 자켓</a></li>
+                <li><a th:href="@{/product/list(category='OUTER',sub='PADDING_COAT')}">패딩 / 코트</a></li>
+            </ul>
+        </li>
+        <li>
+            <a th:href="@{/product/list(category='TOP')}">TOP</a>
+            <ul class="dropdown">
+                <li><a th:href="@{/product/list(category='TOP',sub='TEE')}">티셔츠</a></li>
+                <li><a th:href="@{/product/list(category='TOP',sub='SHIRT')}">셔츠 / 블라우스</a></li>
+                <li><a th:href="@{/product/list(category='TOP',sub='KNIT')}">니트 / 맨투맨</a></li>
+            </ul>
+        </li>
+        <li>
+            <a th:href="@{/product/list(category='BOTTOM')}">BOTTOM</a>
+            <ul class="dropdown">
+                <li><a th:href="@{/product/list(category='BOTTOM',sub='LONG_PANTS')}">롱팬츠</a></li>
+                <li><a th:href="@{/product/list(category='BOTTOM',sub='SHORT_PANTS')}">숏팬츠</a></li>
+            </ul>
+        </li>
+        <li>
+            <a th:href="@{/product/list(category='SKIRT')}">SKIRT / DRESS</a>
+            <ul class="dropdown">
+                <li><a th:href="@{/product/list(category='SKIRT',sub='SKIRT_SUB')}">스커트</a></li>
+                <li><a th:href="@{/product/list(category='SKIRT',sub='DRESS_SUB')}">원피스</a></li>
+            </ul>
+        </li>
+        <li><a th:href="@{/product/list(category='ACCESSORIES')}">ACCESSORIES</a></li>
+        <li>
+            <a th:href="@{/product/list(category='COMMUNITY')}">COMMUNITY</a>
+            <ul class="dropdown">
+                <li><a th:href="@{/product/list(category='COMMUNITY')}">Q&amp;A</a></li>
+                <li><a th:href="@{/product/list(category='COMMUNITY')}">공지사항</a></li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+
+<!-- ── HERO BANNER ── -->
+<div class="hero-banner">
+    <a class="banner-main" th:href="@{/product/detail/1}">
+        <img src="/imgs/outer1.png" alt="메인배너" class="product-image">
+    </a>
+</div>
+
+<!-- ── NEW 섹션 ── -->
+<section class="section">
+    <div class="section-header">
+        <h2>NEW ARRIVALS</h2>
+        <span>신상품</span>
+    </div>
+    <div class="product-grid">
+        <a class="card" th:href="@{/product/detail/1}">
+            <img src="/imgs/outer1.png" alt="반팔가디건" class="product-image">
+            <div class="card-body">
+                <p class="name">반팔가디건</p>
+                <p class="price">20,000원</p>
+            </div>
+        </a>
+        <a class="card" th:href="@{/product/detail/2}">
+            <img src="/imgs/outer2.png" alt="트위드자켓" class="product-image">
+            <div class="card-body">
+                <p class="name">트위드자켓</p>
+                <p class="price">30,000원</p>
+            </div>
+        </a>
+        <a class="card" th:href="@{/product/detail/6}">
+            <img src="/imgs/skirt.png" alt="미니스커트" class="product-image">
+            <div class="card-body">
+                <p class="name">미니스커트</p>
+                <p class="price">25,000원</p>
+            </div>
+        </a>
+    </div>
+</section>
+
+<!-- ── BEST 섹션 ── -->
+<section class="section" style="background:#fafafa; padding:40px 0;">
+    <div class="section-header">
+        <h2>BEST SELLERS</h2>
+        <span>베스트</span>
+    </div>
+    <div class="product-grid">
+        <a class="card" th:href="@{/product/detail/3}">
+            <img src="/imgs/top1.png" alt="반팔셔츠" class="product-image">
+            <div class="card-body">
+                <p class="name">반팔 셔츠</p>
+                <p class="price">15,000원</p>
+            </div>
+        </a>
+        <a class="card" th:href="@{/product/detail/4}">
+            <img src="/imgs/top2.png" alt="긴팔셔츠" class="product-image">
+            <div class="card-body">
+                <p class="name">긴팔 셔츠</p>
+                <p class="price">18,000원</p>
+            </div>
+        </a>
+        <a class="card" th:href="@{/product/detail/5}">
+            <img src="/imgs/bottom.png" alt="롱데님팬츠" class="product-image">
+            <div class="card-body">
+                <p class="name">롱데님팬츠</p>
+                <p class="price">15,000원</p>
+            </div>
+        </a>
+    </div>
+</section>
+
+<!-- ── FOOTER ── -->
+<footer>
+    <p><strong>FASHION SHOP</strong> | 대표: 홍길동 | 사업자등록번호: 123-45-67890</p>
+    <p>서울특별시 강남구 역삼동 123-4 | 고객센터: 02-1234-5678</p>
+    <p>&copy; 2025 Fashion Shop. All rights reserved.</p>
+</footer>
+
 </body>
 </html>

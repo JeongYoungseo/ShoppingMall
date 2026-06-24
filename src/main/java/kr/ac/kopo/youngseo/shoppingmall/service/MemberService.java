@@ -23,16 +23,6 @@ public class MemberService {
         );
         members.add(
                 new Member(
-                        "김호석",
-                        "khs",
-                        "1111",
-                        "khs0222@naver.com",
-                        "01088358468",
-                        "수원 장안구"
-                )
-        );
-        members.add(
-                new Member(
                         "김경희",
                         "kkh",
                         "2222",
@@ -41,6 +31,17 @@ public class MemberService {
                         "서울 광진구"
                 )
         );
+        members.add(
+                new Member(
+                        "김호석",
+                        "khs",
+                        "1111",
+                        "khs0222@naver.com",
+                        "01088358468",
+                        "수원 장안구"
+                )
+        );
+
     }
     public void join(Member member){
         members.add(member);
@@ -52,6 +53,14 @@ public class MemberService {
         return members.stream()
                 .filter(member ->
                         member.getUsername().equals(username))
+                .findFirst()
+                .orElse(null);
+    }
+
+    public Member findById(String id){
+        return members.stream()
+                .filter(member ->
+                        member.getId().equals(id))
                 .findFirst()
                 .orElse(null);
     }

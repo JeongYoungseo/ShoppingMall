@@ -1,317 +1,296 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>mypage</title>
+    <title>마이페이지 — SHOP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script>
-    document.addEventListener("DOMContentLoaded", () => {
-        let menuItems = document.querySelectorAll(".mypage-menu li");
-
-        menuItems.forEach((item) => {
-            if (item.textContent.trim() === "로그아웃") {
-                item.addEventListener("click", (e) => {
-                    e.preventDefault();
-                    let confirmLogout = confirm("정말 로그아웃 하시겠습니까?");
-                    if (confirmLogout) {
-                        alert("로그아웃 되었습니다.");
-                    }
-                });
-            }
-        });
-        $(".mypage-menu li").each(function () {
-            if ($(this).text().trim() === "회원탈퇴") {
-                $(this).on("click", function (e) {
-                    e.preventDefault();
-                    let confirmCancellation = confirm("정말 탈퇴 하시겠습니까?")
-                    $(".mypage").fadeOut();
-                });
-            }
-        });
+    $(document).ready(function(){
+        $("nav .nav-list > li").hover(
+            function(){ $(this).children(".dropdown").stop(true,true).slideDown(150); },
+            function(){ $(this).children(".dropdown").stop(true,true).slideUp(150); }
+        );
     });
     </script>
     <style>
-        @media screen and (max-width: 767px) {
-            body {
-                font-size: 14px;
-            }
-            .logo {
-                width: 120px;
-                height: 80px;
-            }
-            .top-banner img {
-                width: 100%;
-                height: auto;
-            }
-            .mypage-menu{
-                width: 100%;
-                max-width: 400px;
-                margin: 200 auto;
-            }
-            .mypage-welcome{
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                gap: 10px;
-            }
-            .box{
-                padding: 20px;
-                width: 100%;
-                max-width: 300px;
-                word-break: keep-all;
-                flex: 1;
-                text-align: center;
-            }
-
-        }
-            
-        
-        @media screen and (min-width: 768px) and (max-width: 959px) {
-            body {
-                font-size: 16px;
-            }
-            .logo {
-                width: 160px;
-                height: 100px;
-            }
-            .top-banner img {
-                width: 400px;
-                height: 450px;
-            }
-        @media screen and (min-width: 960px) {
-             body {
-                font-size: 18px;
-            }
-            .logo {
-                width: 200px;
-                height: 120px;
-                }
-            .top-banner img {
-                width: 500px;
-                height: 550px;
-                }
-                
-            }
-    
-        }
-        *{ margin: 0; 
-            padding: 0; 
-            box-sizing: border-box;
-        }
-        body{ 
-            font-family: Arial,sans-serif;
-        }
-        a{ 
-            text-decoration: none; 
-            color: black;
-        }
-        ul{ 
-            list-style: none;
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        body { font-family:'Noto Sans KR', sans-serif; background:#f7f7f7; color:#111; line-height:1.6; }
+        a { text-decoration:none; color:inherit; }
+        ul { list-style:none; }
+        .welcome-badge {
+            font-size:12px; color:#555;
+            background:#f5f5f5; padding:4px 10px;
+            border-radius:20px;
         }
 
-        header{    
-            background-color: white;
-            padding: 40px 20px 20px 20px;
-            text-align: center;
+        /* ── HEADER ── */
+        header { background:#fff; border-bottom:1px solid #e8e8e8; position:sticky; top:0; z-index:1000; }
+        .header-inner {
+            max-width:1200px; margin:0 auto; padding:0 20px;
+            display:flex; align-items:center; justify-content:space-between; height:60px;
         }
-        .logo{
-        width: 160px; 
-        height: 100px;
-        background-color:antiquewhite; 
-        margin: 0 auto; 
-        border-radius: 50%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+        .logo a { font-size:20px; font-weight:700; letter-spacing:2px; color:#111; }
+        .header-utils { display:flex; align-items:center; gap:20px; }
+        .header-utils a { font-size:13px; font-weight:500; color:#333; }
+        .header-utils a:hover { text-decoration:underline; }
+
+        /* ── NAV ── */
+        nav { background:#fff; border-bottom:1px solid #e8e8e8; }
+        .nav-list { max-width:1200px; margin:0 auto; padding:0 20px; display:flex; }
+        .nav-list > li { position:relative; }
+        .nav-list > li > a {
+            display:block; padding:0 24px; height:50px; line-height:50px;
+            font-size:14px; font-weight:500; color:#222; letter-spacing:0.5px;
+            transition:background .15s, color .15s;
+        }
+        .nav-list > li > a:hover,
+        .nav-list > li:hover > a { background:#111; color:#fff; }
+        .dropdown {
+            display:none; position:absolute; top:100%; left:0;
+            background:#fff; border:1px solid #e0e0e0; min-width:160px;
+            z-index:999; box-shadow:0 4px 12px rgba(0,0,0,0.1);
+        }
+        .dropdown li a { display:block; padding:10px 20px; font-size:13px; color:#333; transition:background .15s; }
+        .dropdown li a:hover { background:#f5f5f5; }
+
+        /* ── MYPAGE 컨테이너 ── */
+        .mypage-container {
+            max-width:860px; margin:48px auto; padding:0 20px;
+        }
+        .mypage-title {
+            font-size:22px; font-weight:700; margin-bottom:28px;
+            padding-bottom:16px; border-bottom:2px solid #111;
         }
 
-        .right-menu{
-            display: flex;
-            justify-self: flex-end;
-            align-items: center;
-            gap: 10px;
-            margin-top: 20px;
-            padding-right: 20px;
+        /* ── 인사말 배너 ── */
+        .welcome-banner {
+            background:#111; color:#fff;
+            padding:28px 32px; border-radius:12px;
+            margin-bottom:24px;
+            display:flex; align-items:center; gap:20px;
         }
-        .right-menu img{
-            vertical-align: middle;
+        .welcome-avatar {
+            width:56px; height:56px; border-radius:50%;
+            background:#333; display:flex; align-items:center;
+            justify-content:center; font-size:24px; flex-shrink:0;
         }
-        nav{
-            background-color: bisque;
+        .welcome-text h2 { font-size:18px; font-weight:600; margin-bottom:4px; }
+        .welcome-text p { font-size:13px; color:#aaa; }
+
+        /* ── 회원 정보 카드 ── */
+        .info-card {
+            background:#fff; border-radius:12px;
+            padding:28px 32px; margin-bottom:20px;
+            border:1px solid #e8e8e8;
+            box-shadow:0 2px 6px rgba(0,0,0,0.04);
         }
-        nav ul{
-            display: flex;
-            justify-content: center;
-            position: relative;
+        .info-card h3 {
+            font-size:15px; font-weight:700;
+            margin-bottom:20px; padding-bottom:12px;
+            border-bottom:1px solid #f0f0f0; color:#555;
+            letter-spacing:0.5px;
         }
-        nav ul li{
-            position: relative;
+        .info-row {
+            display:flex; align-items:center;
+            padding:12px 0; border-bottom:1px solid #f7f7f7;
         }
-        nav ul li a{
-            padding: 14px 20px;
-            display: block;
+        .info-row:last-child { border-bottom:none; }
+        .info-label {
+            width:100px; font-size:13px; color:#888; flex-shrink:0;
         }
-        nav ul li:hover{
-            background-color: #555;
+        .info-value { font-size:14px; font-weight:500; color:#111; }
+
+        /* ── 메뉴 카드 ── */
+        .menu-card {
+            background:#fff; border-radius:12px;
+            overflow:hidden; margin-bottom:20px;
+            border:1px solid #e8e8e8;
+            box-shadow:0 2px 6px rgba(0,0,0,0.04);
         }
-           nav ul li ul {
-      display: none;
-      position: absolute;
-      top: 48px;
-      left: 0;
-      background: #444;
-      min-width: 160px;
-      flex-direction: column;
-      z-index: 1;
-    }
+        .menu-card h3 {
+            font-size:13px; font-weight:700; color:#888;
+            padding:16px 24px 12px; letter-spacing:0.5px;
+            border-bottom:1px solid #f0f0f0;
+        }
+        .menu-item {
+            display:flex; align-items:center; justify-content:space-between;
+            padding:16px 24px; border-bottom:1px solid #f7f7f7;
+            transition:background .15s; cursor:pointer;
+        }
+        .menu-item:last-child { border-bottom:none; }
+        .menu-item:hover { background:#fafafa; }
+        .menu-item a {
+            display:flex; align-items:center; justify-content:space-between;
+            width:100%;
+        }
+        .menu-item .menu-label { font-size:14px; font-weight:500; }
+        .menu-item .menu-arrow { color:#ccc; font-size:14px; }
 
-    nav ul li:hover ul {
-      display: flex;
-    }
+        .menu-item.danger .menu-label { color:#c0392b; }
 
-    footer {
-      margin-top: 50px;
-      background: #f1f1f1;
-      text-align: center;
-      padding: 20px;
-    } 
-    .mypage {
-    padding: 40px 20px;
-    max-width: 900px;
-    margin: auto;
-    }
-
-    .mypage-title {
-    margin-top: 50px;
-    text-align: center;
-    font-size: 28px;
-    margin-bottom: 40px;
-    }
-
-    .mypage-welcome {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-    margin-bottom: 40px;
-    flex-wrap: wrap;
-    align-items: center;
-    font-size: 30px;
-    text-align: center;  
-    line-height: 250px;
-    }
-
-    .mypage-welcome .box {
-        width: 100%;
-        max-width: 420px;
-        height: 100%;
-        min-height: 300px;
-        text-align: center;
-        padding: 20px;  
-        background-color: whitesmoke
-        
-    }
-
-    .mypage-menu {
-        width: 100%;
-        max-width: 900px;
-        height: 100%;
-        min-height: 900px;
-        text-align: left;
-        margin: 0 auto ;
-        padding: 20px;  
-    }
-
-    .mypage-menu li {
-    border: 1px solid #ccc;
-    padding: 30px;
-    margin-bottom: 10px;
-    background-color: #fff;
-    text-align: left;
-    
-    }
-
-    .mypage-menu li a {
-    color: black;
-    text-decoration: none;
-    font-weight: bold;
-    }
+        /* ── FOOTER ── */
+        footer {
+            margin-top:60px; background:#111; color:#aaa;
+            padding:40px 20px; text-align:center; font-size:13px; line-height:2;
+        }
+        footer strong { color:#fff; }
     </style>
 </head>
 <body>
-    <header>
-       <div class="logo">
-            <a href="/main" style="text-decoration: none; color: inherit;">
-                <h1>Shop</h1>
-            </a>                       
+
+<!-- ── HEADER ── -->
+<header>
+    <div class="header-inner">
+        <div class="logo"><a th:href="@{/main}">SHOP</a></div>
+        <div class="header-utils">
+            <!-- 로그인 상태 분기 -->
+            <span th:if="${loginMember != null}" class="welcome-badge">
+                <span th:text="${loginMember.username}"></span>님 환영합니다 👋
+            </span>
+            <a th:if="${loginMember == null}" th:href="@{/member/login}">로그인</a>
+            <a th:if="${loginMember != null}" th:href="@{/member/logout}">로그아웃</a>
+            <a th:href="@{/cart}">장바구니</a>
+            <a th:href="@{/member/mypage}">마이페이지</a>
         </div>
-        <div class="right-menu">
-        <a href="/member/login"><img src="/imgs/icons8-login-48.png" alt="로그인" width="20"></a>&nbsp;
-        <a href="/cart"><img src="/imgs/icons8-cart-24.png" alt="장바구니" width="20"></a>&nbsp;
-        <a href="/member/mypage"><img src="/imgs/icons8-user-24.png" alt="마이페이지" width="20"></a>&nbsp;
     </div>
-    </header>
-    <nav>
-        <ul>
-            <li><a href="#">Outer</a>
-                <ul>
-                    <li><a href="#">패딩/코트</a></li>
-                    <li><a href="#">가디건/자켓</a></li>
-                </ul>
-            </li>
-             <li><a href="#">Top</a>
-                <ul>
-                    <li><a href="#">티셔츠</a></li>
-                    <li><a href="#">셔츠/블라우스</a></li>
-                    <li><a href="#">니트/맨투맨/후드티</a></li>
-                </ul>
-            </li>
-             <li><a href="#">Bottom</a>
-                <ul>
-                    <li><a href="#">롱팬츠</a></li>
-                    <li><a href="#">숏팬츠</a></li>
-                </ul>
-            </li>
-             <li><a href="#">Skirt/Dress</a>
-                <ul>
-                    <li><a href="#">스커트</a></li>
-                    <li><a href="#">원피스</a></li>
-                </ul>
-            </li>
-             <li><a href="#">Accessories</a>
-            </li>
-            <li><a href="#">Comunity</a>
-                <ul>
-                    <li><a href="#">Q&A</a></li>
-                    <li><a href="#">공지사항</a></li>
-                </ul>
-        </ul>
-    </nav>
-    <main class="mypage">
-    <h2 class="mypage-title">MyPage</h2>
+</header>
 
-    <div class="mypage-welcome">
-        <div class="box">○○○님 환영합니다!</div>
-        <div class="box">○○○원 구매 시 10% 할인</div>
-    </div>
-
-    <ul class="mypage-menu">
-        <li><a href="#">주문내역</a></li>
-        <li><a href="#">회원정보</a></li>
-        <li><a href="#">비밀번호 변경</a></li>
-        <li><a href="#">배송정보</a></li>
-        <li><a href="#">관심상품</a></li>
-        <li><a href="#">로그아웃</a></li>
-        <li><a href="#">회원탈퇴</a></li>
-        <li><a href="#">공지사항</a></li>
-        
-        
+<!-- ── NAV ── -->
+<nav>
+    <ul class="nav-list">
+        <li>
+            <a th:href="@{/product/list(category='OUTER')}">OUTER</a>
+            <ul class="dropdown">
+                <li><a th:href="@{/product/list(category='OUTER',sub='CARDIGAN_JACKET')}">가디건 / 자켓</a></li>
+                <li><a th:href="@{/product/list(category='OUTER',sub='PADDING_COAT')}">패딩 / 코트</a></li>
+            </ul>
+        </li>
+        <li>
+            <a th:href="@{/product/list(category='TOP')}">TOP</a>
+            <ul class="dropdown">
+                <li><a th:href="@{/product/list(category='TOP',sub='TEE')}">티셔츠</a></li>
+                <li><a th:href="@{/product/list(category='TOP',sub='SHIRT')}">셔츠 / 블라우스</a></li>
+                <li><a th:href="@{/product/list(category='TOP',sub='KNIT')}">니트 / 맨투맨</a></li>
+            </ul>
+        </li>
+        <li>
+            <a th:href="@{/product/list(category='BOTTOM')}">BOTTOM</a>
+            <ul class="dropdown">
+                <li><a th:href="@{/product/list(category='BOTTOM',sub='LONG_PANTS')}">롱팬츠</a></li>
+                <li><a th:href="@{/product/list(category='BOTTOM',sub='SHORT_PANTS')}">숏팬츠</a></li>
+            </ul>
+        </li>
+        <li>
+            <a th:href="@{/product/list(category='SKIRT')}">SKIRT / DRESS</a>
+            <ul class="dropdown">
+                <li><a th:href="@{/product/list(category='SKIRT',sub='SKIRT_SUB')}">스커트</a></li>
+                <li><a th:href="@{/product/list(category='SKIRT',sub='DRESS_SUB')}">원피스</a></li>
+            </ul>
+        </li>
+        <li><a th:href="@{/product/list(category='ACCESSORIES')}">ACCESSORIES</a></li>
+        <li>
+            <a th:href="@{/product/list(category='COMMUNITY')}">COMMUNITY</a>
+            <ul class="dropdown">
+                <li><a th:href="@{/product/list(category='COMMUNITY')}">Q&amp;A</a></li>
+                <li><a th:href="@{/product/list(category='COMMUNITY')}">공지사항</a></li>
+            </ul>
+        </li>
     </ul>
-    </main>
-    <footer style="background:whitesmoke; padding: 20px; margin-top:450px; text-align:center;">
-        <p><strong>Fashion Shop</strong> | 대표: 홍길동 | 사업자등록번호: 123-45-67890</p>
-        <p>서울특별시 강남구 역삼동 123-4 | 고객센터: 02-1234-5678</p>
-        <p>&copy; 2025 Fashion Shop. All rights reserved.</p>
-    </footer>  
+</nav>
+
+<!-- ── MYPAGE ── -->
+<div class="mypage-container">
+    <h2 class="mypage-title">마이페이지</h2>
+
+    <!-- 인사말 배너 -->
+    <div class="welcome-banner">
+        <div class="welcome-avatar">👤</div>
+        <div class="welcome-text">
+            <h2><span th:text="${member.username}">홍길동</span>님, 안녕하세요!</h2>
+            <p>오늘도 SHOP을 이용해주셔서 감사합니다.</p>
+        </div>
+    </div>
+
+    <!-- 회원 정보 카드 -->
+    <div class="info-card">
+        <h3>회원 정보</h3>
+        <div class="info-row">
+            <span class="info-label">이름</span>
+            <span class="info-value" th:text="${member.username}">홍길동</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">아이디</span>
+            <span class="info-value" th:text="${member.id}">user01</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">이메일</span>
+            <span class="info-value" th:text="${member.email}">user@email.com</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">전화번호</span>
+            <span class="info-value" th:text="${member.phoneNum}">010-0000-0000</span>
+        </div>
+        <div class="info-row">
+            <span class="info-label">주소</span>
+            <span class="info-value" th:text="${member.address}">서울시 강남구</span>
+        </div>
+    </div>
+
+    <!-- 서비스 메뉴 카드 -->
+    <div class="menu-card">
+        <h3>MY ORDERS</h3>
+        <div class="menu-item">
+            <a href="#">
+                <span class="menu-label">주문내역</span>
+                <span class="menu-arrow">›</span>
+            </a>
+        </div>
+        <div class="menu-item">
+            <a href="#">
+                <span class="menu-label">배송정보</span>
+                <span class="menu-arrow">›</span>
+            </a>
+        </div>
+        <div class="menu-item">
+            <a href="#">
+                <span class="menu-label">관심상품</span>
+                <span class="menu-arrow">›</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="menu-card">
+        <h3>MY ACCOUNT</h3>
+        <div class="menu-item">
+            <a href="#">
+                <span class="menu-label">비밀번호 변경</span>
+                <span class="menu-arrow">›</span>
+            </a>
+        </div>
+        <div class="menu-item">
+            <a th:href="@{/member/logout}">
+                <span class="menu-label">로그아웃</span>
+                <span class="menu-arrow">›</span>
+            </a>
+        </div>
+        <div class="menu-item danger">
+            <a href="#" onclick="return confirm('정말 탈퇴하시겠습니까?')">
+                <span class="menu-label">회원탈퇴</span>
+                <span class="menu-arrow">›</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+    <p><strong>FASHION SHOP</strong> | 대표: 홍길동 | 사업자등록번호: 123-45-67890</p>
+    <p>서울특별시 강남구 역삼동 123-4 | 고객센터: 02-1234-5678</p>
+    <p>&copy; 2025 Fashion Shop. All rights reserved.</p>
+</footer>
+
 </body>
 </html>

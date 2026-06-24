@@ -1,239 +1,131 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>loginpage</title>
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script>
-       document.addEventListener('DOMContentLoaded', () => {
-        let loginForm = document.querySelector('.login-box');
-        loginForm.addEventListener('submit', function (e) {
-            let inputs = loginForm.querySelectorAll('input');
-            let empty = false;
-            for (let input of inputs) {
-                if (input.type !== 'submit' && input.value.trim() === '') {
-                    empty = true;
-                }
-            }
-              if (empty) {
-            alert('아이디와 비밀번호를 모두 입력해주세요.');
-            e.preventDefault(); 
-            } else {
-                alert('로그인이 완료되었습니다.');
-            }
-        });
-    });
-        $(document).ready(function () {
-            $('.login-box').hover(
-                function () {
-                    $(this).css('border-color', 'orange');
-                },
-                function () {
-                    $(this).css('border-color', '#ccc');
-                }
-            );
-        });
-
-    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인 — SHOP</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        @media screen and (min-width: 900px) {
-            body {
-                font-size: 14px;
-            }
-            .logo {
-                width: 120px;
-                height: 80px;
-            }
+        *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family:'Noto Sans KR', sans-serif;
+            background:#ffffff;
+            min-height:100vh;
+            display:flex;
+            flex-direction:column;
+            align-items:center;
+            justify-content:center;
         }
-        @media screen and (min-width: 768px) and (max-width: 959px) {
-            body {
-                font-size: 16px;
-            }
-            .logo {
-                width: 160px;
-                height: 100px;
-            }
-        }
-        @media screen and (min-width: 960px) {
-            body {
-                font-size: 18px;
-            }
-            .logo {
-                width: 200px;
-                height: 120px;
-            }
-            h2{
-                font-size: 24px;
-                margin: auto;
-            }
-        }
-    *{ margin: 0; 
-            padding: 0; 
-            box-sizing: border-box;
-        }
-        body{ 
-            font-family: Arial,sans-serif;
-        }
-        a{ 
-            text-decoration: none; 
-            color: black;
-        }
-        ul{ 
-            list-style: none;
+        a { text-decoration:none; color:inherit; }
+
+        /* 로고 */
+        .site-logo {
+            font-size:22px; font-weight:700;
+            letter-spacing:3px; color:#111;
+            margin-bottom:28px;
         }
 
-        header{    
-            background-color: white;
-            padding: 40px 20px 20px 20px;
-            text-align: center;
+        /* 카드 */
+        .auth-card {
+            background:#fff;
+            border-radius:16px;
+            border:1px solid #e8e8e8;
+            box-shadow:0 12px 40px rgba(0,0,0,0.06);
+            padding:44px 40px 36px;
+            width:100%;
+            max-width:420px;
         }
-        .logo{
-        width: 160px; 
-        height: 100px;
-        background-color:antiquewhite; 
-        margin: 0 auto; 
-        border-radius: 50%;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+        .auth-card h1 {
+            font-size:22px; font-weight:700;
+            text-align:center; margin-bottom:32px;
+            letter-spacing:1px;
         }
 
-        .right-menu{
-            display: flex;
-            justify-self: flex-end;
-            align-items: center;
-            gap: 10px;
-            margin-top: 20px;
-            padding-right: 20px;
+        /* 폼 그룹 */
+        .form-group { margin-bottom:16px; }
+        .form-group label {
+            display:block; font-size:13px;
+            font-weight:600; color:#555; margin-bottom:6px;
         }
-        .right-menu img{
-            vertical-align: middle;
+        .form-group input {
+            width:100%; padding:13px 14px;
+            border:1px solid #e0e0e0; border-radius:8px;
+            font-size:14px; font-family:'Noto Sans KR', sans-serif;
+            outline:none; transition:border-color .2s, box-shadow .2s;
+            background:#fff;
         }
-        nav{
-            background-color: bisque;
+        .form-group input:focus {
+            border-color:#111;
+            box-shadow:0 0 0 3px rgba(0,0,0,0.06);
         }
-        nav ul{
-            display: flex;
-            justify-content: center;
-            position: relative;
-            flex-wrap: wrap;
-        }
-        nav ul li{
-            position: relative;
-        }
-        nav ul li a{
-            padding: 14px 20px;
-            display: block;
-        }
-        nav ul li:hover{
-            background-color: #555;
-        }
-           nav ul li ul {
-      display: none;
-      position: absolute;
-      top: 48px;
-      left: 0;
-      background: #444;
-      min-width: 160px;
-      flex-direction: column;
-      z-index: 1;
-    }
 
-    nav ul li:hover ul {
-      display: flex;
-    }
-    .login{
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        margin: 40px 0;
-        padding: 40px;
-        width: 100%;
-        text-align: center;
-    }
-    .login-box{
-        width: 100%;
-        max-width: 400px;
-        padding: 20px;
-        border: 1px solid #ccc;
-        border-radius: 5px;
-        background-color: #f9f9f9;
-        text-align: center;
-        margin: 0 auto;
-        padding: 20px;
-    }
+        /* 에러 메시지 */
+        .error-msg {
+            background:#fff0f0; color:#c0392b;
+            border:1px solid #fcc; border-radius:8px;
+            padding:10px 14px; font-size:13px;
+            margin-bottom:16px; text-align:center;
+        }
 
+        /* 로그인 버튼 */
+        .btn-submit {
+            display:block; width:100%; padding:15px;
+            background:#111; color:#fff; border:none;
+            border-radius:8px; font-size:15px;
+            font-weight:700; font-family:'Noto Sans KR', sans-serif;
+            cursor:pointer; margin-top:8px;
+            transition:background .2s;
+            letter-spacing:0.5px;
+        }
+        .btn-submit:hover { background:#333; }
+
+        /* 구분선 */
+        .divider {
+            display:flex; align-items:center; gap:12px;
+            margin:20px 0; color:#ccc; font-size:12px;
+        }
+        .divider::before, .divider::after {
+            content:''; flex:1; height:1px; background:#e8e8e8;
+        }
+
+        /* 하단 링크 */
+        .auth-footer {
+            text-align:center; font-size:13px; color:#888; margin-top:20px;
+        }
+        .auth-footer a { color:#111; font-weight:600; }
+        .auth-footer a:hover { text-decoration:underline; }
     </style>
 </head>
 <body>
-  <header>
-        <div class="logo">
-            <a href="/main" style="text-decoration: none; color: inherit;">
-                <h1>Shop</h1>
-            </a>
-            
-            
+
+    <a class="site-logo" href="/main">SHOP</a>
+
+    <div class="auth-card">
+        <h1>LOGIN</h1>
+
+        <!-- 에러 메시지 (Thymeleaf) -->
+        <div class="error-msg" th:if="${errorMsg}" th:text="${errorMsg}"></div>
+
+        <form action="/member/login" method="post">
+            <div class="form-group">
+                <label for="id">아이디</label>
+                <input type="text" id="id" name="id" placeholder="아이디를 입력하세요" required>
+            </div>
+            <div class="form-group">
+                <label for="password">비밀번호</label>
+                <input type="password" id="password" name="password" placeholder="비밀번호를 입력하세요" required>
+            </div>
+            <button type="submit" class="btn-submit">로그인</button>
+        </form>
+
+        <div class="divider">또는</div>
+
+        <div class="auth-footer">
+            아직 회원이 아니신가요?
+            <a href="/member/join">회원가입</a>
         </div>
-        <div class="right-menu">
-        <a href="/member/login"><img src="/imgs/icons8-login-48.png" alt="로그인" width="20"></a>&nbsp;
-        <a href="/cart"><img src="/imgs/icons8-cart-24.png" alt="장바구니" width="20"></a>&nbsp;
-        <a href="/member/mypage"><img src="/imgs/icons8-user-24.png" alt="마이페이지" width="20"></a>&nbsp;
     </div>
-    </header>
-    <nav>
-        <ul>
-            <li><a href="#">Outer</a>
-                <ul>
-                    <li><a href="#">패딩/코트</a></li>
-                    <li><a href="#">가디건/자켓</a></li>
-                </ul>
-            </li>
-             <li><a href="#">Top</a>
-                <ul>
-                    <li><a href="#">티셔츠</a></li>
-                    <li><a href="#">셔츠/블라우스</a></li>
-                    <li><a href="#">니트/맨투맨/후드티</a></li>
-                </ul>
-            </li>
-             <li><a href="#">Bottom</a>
-                <ul>
-                    <li><a href="#">롱팬츠</a></li>
-                    <li><a href="#">숏팬츠</a></li>
-                </ul>
-            </li>
-             <li><a href="#">Skirt/Dress</a>
-                <ul>
-                    <li><a href="#">스커트</a></li>
-                    <li><a href="#">원피스</a></li>
-                </ul>
-            </li>
-             <li><a href="#">Accessories</a>
-            </li>
-            <li><a href="#">Comunity</a>
-                <ul>
-                    <li><a href="#">Q&A</a></li>
-                    <li><a href="#">공지사항</a></li>
-                </ul>
-        </ul>
-    </nav>  
-    <main>
-        <h2 style="text-align: center; margin: 20px auto;">Login</h2>
-        <div class="login">
-            <form class="login-box">
-                <label>아이디:</label>
-                <input type="text"><br><br>
-                <label>비밀번호:</label>
-                <input type="password"><br><br>
-                <input type="submit" value="로그인">
-                <p>아직 회원이 아니신가요? <a href="/member/join">회원가입</a></p>
-            </form>
-        </div>
-    </main>
-    <footer style="background:whitesmoke; padding: 20px; margin-top:450px ; text-align: center;">
-  <p><strong>Fashion Shop</strong> | 대표: 홍길동 | 사업자등록번호: 123-45-67890</p>
-  <p>서울특별시 강남구 역삼동 123-4 | 고객센터: 02-1234-5678</p>
-  <p>&copy; 2025 Fashion Shop. All rights reserved.</p>
-</footer>   
+
 </body>
 </html>
